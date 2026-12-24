@@ -1,5 +1,7 @@
 # Math Studio
 
+[![License MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **从数学断言到可复核的讲解视频** · Python · Manim · FFmpeg
 
 Math Studio connects mathematical claims, numerical models and narrated animations. The Taylor–Green example combines symbolic checks, a 2D solver and a 3D visualization of the initial field.
@@ -55,3 +57,10 @@ python -m mathstudio build projects/taylor_green --jobs 1
 - 公开版包含框架、测试和一个示例项目。未打包课程成片、参考音频、模型权重或第三方程序。
 
 感谢 [Manim Community](https://github.com/ManimCommunity/manim)、[FFmpeg](https://ffmpeg.org/)、[PyAV](https://github.com/PyAV-Org/PyAV)、[NumPy](https://numpy.org/)、[SciPy](https://scipy.org/) 和 [SymPy](https://www.sympy.org/)。
+
+## 开源许可与项目参考 · License and credits
+
+本仓库原创软件及配套文档采用 [MIT License](LICENSE)。分发软件副本或实质性部分时，请保留版权声明和许可声明。第三方依赖、外部素材及单独授权的课程作品沿用各自条款。
+
+- [Manim Community](https://github.com/ManimCommunity/manim) 用于数学动画和场景渲染。参见 [3Blue1Brown 的 MIT 许可](https://github.com/ManimCommunity/manim/blob/main/LICENSE) 和 [Manim 社区的 MIT 许可](https://github.com/ManimCommunity/manim/blob/main/LICENSE.community)。
+- [BB-Video](https://github.com/BubbleBrainBB/BB-Video)（Dylan Deng，[MIT](https://github.com/BubbleBrainBB/BB-Video/blob/main/LICENSE)）为手绘插图和开场卡提供了设计参考。运行本示例无需安装 BB-Video。
