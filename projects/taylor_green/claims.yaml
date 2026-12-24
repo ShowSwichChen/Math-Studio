@@ -1,0 +1,139 @@
+# 断言登记（MVP 3.1 四轴模型）
+# kind × epistemic_status × review_status × evidence
+claims:
+  - id: TG-IC
+    statement: 取 u=U0 sin x cos y，v=-U0 cos x sin y，ω=∂x v-∂y u=2U0 sin x sin y 为初值。
+    kind: definition
+    epistemic_status: established
+    review_status: verified
+    assumptions: ["周期域 [0,2π)²", "U0=0.5"]
+    source_refs: [TG-REF-01]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg.py]}
+      numerical: {state: not_applicable, reason: 定义本身无需数值验证}
+      literature: {state: not_applicable, reason: 定义本身无需文献}
+    derivation: scenes/derive_tg.py
+    used_in: [b010]
+
+  - id: DIV-FREE
+    statement: 速度由流函数写成 u=∂yψ、v=-∂xψ，则 ∇·u ≡ 0。
+    kind: theorem
+    epistemic_status: established
+    review_status: verified
+    assumptions: ["ψ 充分光滑", "周期边界"]
+    source_refs: [TG-REF-01]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg.py]}
+      numerical: {state: passed, refs: [numerical_report.json#div_rel]}
+      literature: {state: not_applicable, reason: 纯恒等式，无需文献}
+    derivation: scenes/derive_tg.py
+    used_in: [b020]
+
+  - id: VIS-COLOR
+    statement: 左图固定色标、右图逐帧归一化，两侧画的是同一条 ω 数据；差异只在标尺。
+    kind: numerical_evidence
+    epistemic_status: not_applicable
+    review_status: verified
+    source_refs: [MVP-SPEC-3.4]
+    evidence:
+      numerical: {state: passed, refs: [numerical_report.json#plot]}
+    used_in: [b020]
+
+  - id: CURL-OMEGA
+    statement: 标量涡量 ω=∂x v-∂y u；ω>0 与 ω<0 对应相反的旋转方向。
+    kind: definition
+    epistemic_status: established
+    review_status: verified
+    assumptions: [二维平面流动]
+    source_refs: [TG-REF-01]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg.py]}
+    derivation: scenes/derive_tg.py
+    used_in: [b030]
+
+  - id: TG-DECAY
+    statement: Taylor–Green 涡是精确解，总动能 E(t)=E0 e^{-4νt}，衰减率为 4ν。
+    kind: theorem
+    epistemic_status: established
+    review_status: verified
+    assumptions: [粘性系数 ν 为常数, 无外力, 周期域]
+    source_refs: [TG-REF-01]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg.py]}
+      numerical: {state: passed, refs: [numerical_report.json#energy_budget_rel]}
+    derivation: scenes/derive_tg.py
+    used_in: [b040]
+
+  - id: NUM-VALID
+    statement: 本片所用数值解相对解析解的 L2 相对误差 ≤1e-3，散度 ≤1e-10，能量预算残差 ≤1e-4。
+    kind: numerical_evidence
+    epistemic_status: not_applicable
+    review_status: verified
+    source_refs: [numerical_report.json]
+    evidence:
+      numerical: {state: passed, refs: [numerical_report.json]}
+    used_in: [b040]
+
+  - id: TG3D-INC
+    statement: 三维 Taylor–Green 初值 u=sin x cos y cos z，v=-cos x sin y cos z，w=0，逐点无散。
+    kind: definition
+    epistemic_status: established
+    review_status: verified
+    assumptions: ["周期域 [0,2π)³", "U0=1", "只有初值"]
+    source_refs: [TG-REF-02]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg3d.py]}
+      numerical: {state: passed, refs: [tg3d.meta.json#checks.div_rel]}
+      literature: {state: not_applicable, reason: 定义}
+    derivation: scenes/derive_tg3d.py
+    used_in: [b050, b060]
+
+  - id: TG3D-NOEVOL
+    statement: 片中的三维结构是单个瞬间的初值，不是三维湍流的数值解。
+    kind: toy_model
+    epistemic_status: not_applicable
+    review_status: verified
+    source_refs: [TG-REF-02]
+    evidence:
+      symbolic: {state: passed, refs: [scenes/derive_tg3d.py]}
+      numerical: {state: not_applicable, reason: 没有时间推进}
+      literature: {state: not_applicable, reason: 只是初值}
+    used_in: [b060]
+
+  - id: VOL-MIP
+    statement: 体渲染使用最大强度投影（MIP）：每个像素取视线方向上的最大值。
+    kind: definition
+    epistemic_status: established
+    review_status: verified
+    assumptions: ["正交相机", "三线性采样"]
+    source_refs: [VOL-REF-01]
+    evidence:
+      symbolic: {state: passed, refs: [mathstudio/volume.py]}
+      numerical: {state: passed, refs: [scenes/volume.py]}
+      literature: {state: not_applicable, reason: 实现定义}
+    used_in: [b070, b080]
+
+  - id: VOL-DEPTH
+    statement: MIP 没有深度信息：远近结构被压到同一张平面上。
+    kind: heuristic
+    epistemic_status: conditional
+    review_status: verified
+    assumptions: ["只做投影，不做不透明度累加"]
+    source_refs: [VOL-REF-01]
+    evidence:
+      symbolic: {state: not_applicable, reason: 是渲染方法的性质}
+      literature: {state: passed, refs: [VOL-REF-01]}
+    used_in: [b080]
+
+  - id: HOOK-SCHEMATIC
+    statement: 开场卡是手绘示意：一个涡、一个指向它的箭头、一个手绘小人。
+    kind: analogy
+    epistemic_status: not_applicable
+    review_status: verified
+    assumptions: ["只是提问卡，不承载数值内容"]
+    source_refs: [MATHSTUDIO-VIS-01]
+    evidence:
+      symbolic: {state: passed, refs: [projects/taylor_green/assets/hook.html]}
+      numerical: {state: not_applicable, reason: 无数据}
+      literature: {state: not_applicable, reason: 无命题}
+    used_in: [b005]

@@ -1,0 +1,15 @@
+.venv/
+.env*
+__pycache__/
+*.pyc
+.cache/
+build/
+dist/
+media/
+bin/
+*.log
+*.npz
+*.mp4
+*.wav
+*.mp3
+*.bak*

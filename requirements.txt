@@ -1,0 +1,10 @@
+numpy
+scipy
+sympy
+PyYAML
+matplotlib
+Pillow
+av
+manim==0.22.1
+edge-tts
+imageio-ffmpeg

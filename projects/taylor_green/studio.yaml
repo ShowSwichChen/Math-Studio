@@ -1,0 +1,12 @@
+voice: zh-CN-YunxiNeural
+rate: "+8%"
+fps: 30
+resolution: [1920, 1080]
+lead_in: 0.35
+tail_out: 0.45
+subtitle_chars: 14
+
+# 加速：字幕按段并行烧，段数 ≈ 逻辑核数的一半以内
+burn_segments: 8
+max_parallel_burns: 8
+max_inflight_encoders: 8

@@ -1,0 +1,38 @@
+# 概念依赖图（requires 必须先出现或同 beat 交代）
+concepts:
+  - id: taylor-green
+    name: Taylor–Green 涡
+    domain: fluid
+    requires: []
+  - id: stream-function
+    name: 流函数
+    domain: fluid
+    requires: [taylor-green]
+  - id: divergence-free
+    name: 无散速度场
+    domain: analysis
+    requires: [stream-function]
+  - id: vorticity
+    name: 涡量
+    domain: analysis
+    requires: [divergence-free]
+  - id: viscous-decay
+    name: 粘性衰减
+    domain: pde
+    requires: [vorticity, taylor-green]
+  - id: taylor-green-3d
+    name: 三维 Taylor–Green 初值
+    domain: fluid
+    requires: [taylor-green, divergence-free]
+  - id: volume-sample
+    name: 体数据采样
+    domain: rendering
+    requires: [taylor-green-3d]
+  - id: volume-rendering
+    name: 体渲染（MIP）
+    domain: rendering
+    requires: [volume-sample]
+  - id: projection-flatness
+    name: 投影的深度压缩
+    domain: rendering
+    requires: [volume-rendering]

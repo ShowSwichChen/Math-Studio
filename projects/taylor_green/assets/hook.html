@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: #0e1116;
+    font-family: "KaiTi", "STKaiti", serif;
+    color: #e8eaed;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .paper {
+    position: relative; width: 1500px; height: 780px;
+    background: #14181f;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  /* 手抖的边框：二层错位描边 */
+  .paper::before, .paper::after {
+    content: ""; position: absolute; inset: 0;
+    border: 3px solid #ffd16b; border-radius: 8px 14px 10px 16px;
+    transform: rotate(-0.25deg) translate(2px, 1px);
+    opacity: .85;
+  }
+  .paper::after { border-color: #65b7e8; transform: rotate(0.3deg) translate(-2px, -1px); opacity: .55; }
+  .inner { position: absolute; inset: 40px 56px; }
+  .title { font-size: 92px; line-height: 1.25; letter-spacing: 2px; }
+  .title em { font-style: normal; color: #ffd16b; }
+  .sub { margin-top: 26px; font-size: 34px; color: #8b93a1; }
+  .note { position: absolute; right: 64px; bottom: 52px; font-size: 26px; color: #7fd1a8; }
+  .scribble { position: absolute; right: 90px; top: 70px; opacity: .95; }
+</style>
+<div class="paper">
+  <div class="inner">
+    <div class="title">为什么<em>涡</em>会自己消失？</div>
+    <div class="sub">手绘示意 · 不是数值结果</div>
+  </div>
+  <svg class="scribble" width="420" height="330" viewBox="0 0 420 330">
+    <g fill="none" stroke="#65b7e8" stroke-width="6" stroke-linecap="round">
+      <path d="M150 150 C 190 90, 280 95, 300 150 C 318 200, 250 245, 200 220 C 160 200, 165 160, 195 152"/>
+      <path d="M300 150 C 330 165, 330 200, 305 215" stroke-dasharray="14 16" opacity=".8"/>
+    </g>
+    <g fill="none" stroke="#ffd16b" stroke-width="5" stroke-linecap="round">
+      <path d="M315 118 L 350 92 M 350 92 L 338 96 M 350 92 L 344 106"/>
+    </g>
+    <!-- 手绘小人：指向上面的涡 -->
+    <g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round">
+      <circle cx="120" cy="268" r="26"/>
+      <path d="M120 294 L 118 335 M 118 335 L 100 372 M 118 335 L 136 372"/>
+      <path d="M120 306 L 176 282 M 176 282 L 205 268"/>
+      <path d="M120 306 L 88 322"/>
+    </g>
+  </svg>
+</div>
