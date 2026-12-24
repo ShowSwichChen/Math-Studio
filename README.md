@@ -6,6 +6,26 @@
 
 Math Studio connects mathematical claims, numerical models and narrated animations. The Taylor–Green example combines symbolic checks, a 2D solver and a 3D visualization of the initial field.
 
+[![Taylor–Green 涡的红蓝涡量场和速度箭头](docs/gallery/vortex.jpg)](docs/gallery/vortex.jpg)
+
+## 成片画廊 · Gallery
+
+**涡为什么会自己消失？** 从手绘提问开始，把模拟算出的能量与解析解画在同一张图上，再从两个角度观察三维初始场。点击画面可查看原图。
+
+| [![手绘开场，为什么涡会自己消失](docs/gallery/question.jpg)](docs/gallery/question.jpg) | [![能量衰减的数值点与解析解](docs/gallery/energy.jpg)](docs/gallery/energy.jpg) |
+| :--- | :--- |
+| **提出问题** · 手绘开场卡 | **核对结果** · 数值点与解析曲线 |
+| [![三维涡量采样](docs/gallery/sampling.jpg)](docs/gallery/sampling.jpg) | [![三维初始场的最大强度投影](docs/gallery/projection.jpg)](docs/gallery/projection.jpg) |
+| **观察空间分布** · 三维初值采样 | **压缩深度信息** · 沿每条视线取最大值 |
+
+### 更多作品 · Selected frames
+
+| [![三维环面中相对面的粘合](docs/gallery/topology.jpg)](docs/gallery/topology.jpg) | [![杨–米尔斯理论中耦合随尺度的变化](docs/gallery/coupling.jpg)](docs/gallery/coupling.jpg) |
+| :--- | :--- |
+| **拓扑学** · 如何把立方体的相对面粘合起来？ | **杨–米尔斯理论** · 耦合强度怎样随尺度变化？ |
+
+以上均为现有作品的关键帧。仓库附有 Taylor–Green 示例源码，拓扑学与杨–米尔斯课程仅展示截图。画廊图片不在软件的 MIT 授权范围内。
+
 ## 示例 · 涡为什么会自己消失？
 
 从[分镜和旁白](projects/taylor_green/storyboard.md)开始，沿着每一段的编号查阅[断言与依据](projects/taylor_green/claims.yaml)和[概念依赖](projects/taylor_green/concepts.yaml)。[二维求解器](mathstudio/models/tg2d.py)将涡量与解析解对比并计算能量预算。[三维部分](projects/taylor_green/scenes/tg3d.py)展示初始场的采样，未模拟三维时间演化。
